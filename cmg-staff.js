@@ -24,9 +24,11 @@
 
   /* ── Ventas y Mercadeo: acceso SOLO a los paneles de Finanzas, Ads y
      Contenido (Admin-Panel-*.html). No son staff: no entran a caja,
-     expedientes ni capacitación. ── */
+     expedientes ni capacitación. Cuentas de staff que además necesitan
+     ver los paneles (sin ser admin) también van aquí. ── */
   var MERCADEO_EMAILS = [
-    'ventasymercadeocmg@gmail.com'
+    'ventasymercadeocmg@gmail.com',
+    'caja.clinicacmg@gmail.com' // staff (caja) + paneles, 2026-11-29
   ];
 
   /* ── Lookup en Firestore /usuarios/{uid} ── */

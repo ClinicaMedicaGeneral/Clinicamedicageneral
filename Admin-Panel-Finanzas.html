@@ -445,7 +445,7 @@
 
 // Ventas mensuales totales (año cerrado 2025, y 2026 hasta el corte)
 var V2025 = [426322.60,388369.57,495618.75,360856.35,355547.63,382252.10,488989.85,391377.65,374760.65,389722.55,402741.10,399314.33];
-var V2026 = [440023.30,335955.55,398372.45,331083.37,371811.55,441232.90,379336.95,407010.80,333284.30,403111.45,400687.85];
+var V2026 = [440023.30,335955.55,398372.45,331083.37,371811.55,441232.90,379336.95,407010.80,333284.30,403111.45,400687.85,96114.30];
 var TOT2024 = 3617415.07;
 var TOT2025 = 4855873.11;
 var MES_NOMBRE = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -626,10 +626,30 @@ var DATA = {
       [13,0,0],[14,1418,3],[15,0,0],[16,2274,3],[17,2634,2],[18,0,0],[19,0,0],[20,1640,2],[21,1534,2],[22,0,0],[23,2960,3],
       [24,1034,2],[25,338,1],[26,0,0],[27,1950,2],[28,600,1],[29,0,0],[30,600,1] ],
       nota:'<b>La jornada extendida cerró noviembre con superávit de L3,843.48 sobre su costo fijo</b>, desde L693.48 al 26 y contra L7,803.48 en octubre. Del 27 al 30 sumó <b>L3,150.00 con cuatro pacientes</b> (L1,950.00 el vie 27, L600.00 el sáb 28 y L600.00 el lun 30), y el mes cierra en <b>L23,357.00 con 27 pacientes</b>, el 5.8% de la venta. La campaña «Horario Extendido · Octubre» corrió solo del 1 al 10 (L914.79 en total): las nueve noches con pauta facturaron L4,865.00 y las veintiuna sin pauta, <b>L18,492.00</b>. Sin pauta la jornada no se cayó, pero cerró L3,960.00 abajo de octubre (L27,317.00), con <b>15 de 30 noches en cero</b>. El ticket nocturno (<b>L865.07</b>) queda 19% arriba del regular (L728.00).' }
+  },
+  '2026-12': {
+    label:'Diciembre 2026', y:2026, m:11, cerrado:false, corte:'7 de diciembre', actualizado:'7/12/2026', diasCorte:7,
+    ventas:96114.30, varPct:-76.01, varMonto:-304573.55,
+    repAnual:1.98, promDiario:13730.61, promDiarioVarPct:2.80,
+    pos:61.1, efec:38.9, transf:0.0, davi:11553.05, fico:47150.75,
+    hist:{2022:415944.95,2023:229021.11,2024:424255.54,2025:399314.33,2026:96114.30},
+    nuevos:55.40, recur:44.60, promPacDia:20, pagoXPac:679.84, diaFuerte:'Sábado',
+    jornada:{regular:93, extendido:7},
+    acum2025Periodo:4546726.55, // acumulado 2025 al 7 dic — estimado: cierres ene–nov 2025 exactos (L4,456,558.80) + diciembre 2025 prorrateado a 7/31 días (L90,167.75); la hoja no expone el dato diario de 2025 y su −10.66% compara contra el 2025 completo
+    acum2026Periodo:4338223.47, // = celda B32 de la pestaña 12'2026 (L4,242,109.19 de ene–nov + L96,114.30 de diciembre)
+    notas:['<b>Corte al lun 7.</b> La celda «Última Actualización» de la pestaña 12\'2026 dice <b>7/12/2026</b>: siete días cerrados, <b>L96,114.30</b>, que coinciden al centavo con la suma diaria del Sheet HISTOGRAMA del 1 al 7. El −76.01% y el 1.98% de representación anual comparan siete días contra un mes completo: no es una caída. El dato comparable es el ritmo: <b>L13,730.61 por día</b>, <b>+2.80%</b> sobre noviembre, 4.0% arriba de la meta de L13,200 y 2.2% arriba de los L13,441 que pide el plan de diciembre.',
+           '<b>Dos días bajo el piso de L10,500, de siete (28.6%)</b>: el jue 3 (<b>L6,600.00</b>, 12 pacientes, el más flojo) y el vie 4 (L9,953.75, 17), contados por valor en el Sheet HISTOGRAMA; la columna «¿Día por debajo de L10500?» marca los dos. Son justo jueves y viernes, los días que el plan señaló como débiles y donde puso sus anclajes promocionales. La meta del plan es 22.6% (7 de 31). El día más fuerte fue el sáb 5 (<b>L20,475.00</b>, 25 pacientes).',
+           '<b>El canasto con pauta va en L45,290.00 y el ROAS en 7.22</b> (la celda del Sheet marca 7.22, −15.98% contra el 8.59 de noviembre). Desde diciembre el canasto cambia de forma: entra <b>sueroterapia</b>, que ahora tiene campaña (Extrafinanciamiento Ficohsa), y sale <b>laboratorio</b>, que ya no tiene ninguna. Suma cauterización L13,690.00, lavado de oído L10,600.00, sueroterapias L10,350.00, extracción de uña L6,500.00 y electrocardiograma L4,150.00, contra <b>L6,276.61</b> de gasto total de Meta en 1–7. <b>Los cuatro servicios de siempre dan 11.85</b> sobre sus L2,947.99; sueroterapia da <b>3.11</b> sobre L3,328.62, y es la que baja el indicador. La pauta completa es el <b>6.5%</b> de la facturación, contra 3.6% en noviembre.',
+           '<b>Ficohsa pasó adelante.</b> Davivienda va en <b>L11,553.05</b> y Ficohsa en <b>L47,150.75</b>, el 80.3% de lo cobrado por POS, al revés que en noviembre (Davivienda 72%). Las dos juntas (<b>L58,703.80</b>) cuadran con el 61.1% de POS. Coincide con el arranque de Extrafinanciamiento Ficohsa, pero el libro no separa cuántas ventas usaron esa forma de pago: ese dato sigue pendiente. El efectivo sube a 38.9% (31.2% en noviembre) y la transferencia queda en 0.0%.',
+           '<b>Más gente, ticket más bajo.</b> El libro da <b>20 pacientes por día</b> (18.5 en noviembre) y un pago promedio de <b>L679.84</b>, −6.6% contra noviembre (L728.00) y L70.16 abajo de la meta de L750 del plan. En el Sheet son 140 facturas y un ticket de L686.53. Nuevos <b>55.40%</b>, recurrentes 44.60%. El día fuerte de la semana es el <b>sábado</b>.',
+           '<b>Sueros, según el Sheet: L10,350.00 al 7</b>, L1,478.57 por día, +4.1% contra noviembre (L1,420.00, sin pauta) y debajo de los L1,774 diarios que pide la meta de L55,000. Boost suma L5,400.00 en dos ventas, Complejo B L2,550.00, Oxigenador L1,400.00 y Vitamina C L1,000.00. El libro clasifica L9,662.50 como sueroterapia.'],
+    ext:{ pctMes:6, promDia:1.14, cobertura:-12941.67, parcial:true, dias:[
+      [1,768.60,1],[2,650,1],[3,2285,3],[4,0,0],[5,600,1],[6,0,0],[7,2268.25,2] ],
+      nota:'<b>La jornada extendida va en L6,571.85 con 8 pacientes al 7</b>, el 6.8% de la venta, sin pauta: «Horario Extendido» sigue pausada desde el 10 de noviembre. Por noche son <b>L938.84</b>, +20.6% contra noviembre (L778.57), con dos noches en cero (jue 4 y dom 6). La cobertura marca un <b>déficit de L12,941.67</b> porque compara siete noches contra el costo fijo del mes completo (L19,513.52): es normal a esta altura del mes. El ticket nocturno (<b>L821.48</b>) queda 20.8% arriba del regular (L679.84).' }
   }
 };
 
-var ORDER = ['2026-11','2026-10','2026-09','2026-08','2026-07','2026-06','2026-05','2026-04','2026-03','2026-02','2026-01','2025-12','2025-11','2025-10'];
+var ORDER = ['2026-12','2026-11','2026-10','2026-09','2026-08','2026-07','2026-06','2026-05','2026-04','2026-03','2026-02','2026-01','2025-12','2025-11','2025-10'];
 
 /* ═══════════════ FORMATO ═══════════════ */
 function L(n){ return 'L' + (n).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2}); }

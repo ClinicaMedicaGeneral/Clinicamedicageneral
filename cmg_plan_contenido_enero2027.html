@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMG · Plan de contenido enero 2027</title>
+
+<style>
+  :root{
+    --navy:#213C7D; --amarillo:#FDD22C; --rojo:#F20F10; --teal:#599FB2;
+    --whatsapp:#25D366; --verde:#4E8273; --crema:#FFEED8; --neutro:#F6F7FB; --negro:#0A0F1F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--neutro);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.5;padding:32px 20px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{border-bottom:4px solid var(--amarillo);padding-bottom:20px;margin-bottom:32px}
+  header .kicker{color:var(--teal);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+  header h1{color:var(--amarillo);font-size:42px;font-weight:900;text-transform:uppercase;line-height:1.05;margin:6px 0}
+  header .sub{color:var(--neutro);font-size:14px;opacity:.85}
+  section{margin-bottom:38px}
+  h2{color:var(--amarillo);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:800;border-left:4px solid var(--rojo);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--neutro);color:var(--negro);border-radius:10px;padding:20px 22px}
+  .resumen p{margin-bottom:10px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+  .pilar{background:var(--neutro);color:var(--negro);border-radius:10px;padding:16px 18px;border-top:5px solid var(--teal)}
+  .pilar h3{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px}
+  .pilar .peso{display:inline-block;background:var(--amarillo);color:var(--navy);font-weight:800;font-size:12px;padding:2px 9px;border-radius:20px;margin-bottom:8px}
+  .pilar p{font-size:13px;margin-bottom:5px}
+  .pilar .regla{color:var(--verde);font-weight:700;font-size:12px}
+  table{width:100%;border-collapse:collapse;background:var(--neutro);color:var(--negro);border-radius:10px;overflow:hidden;font-size:13px}
+  th{background:var(--navy);color:var(--amarillo);text-align:left;padding:10px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  td{padding:9px 10px;border-bottom:1px solid #dde1ec;vertical-align:top}
+  tr:nth-child(even) td{background:#eef0f7}
+  tr.hito td{border-left:4px solid var(--rojo)}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:4px}
+  .t-edu{background:#dbe7ea;color:#2c5b68}
+  .t-promo{background:var(--amarillo);color:var(--navy)}
+  .t-emo{background:var(--crema);color:#8a5a12}
+  .mix{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .mix div{flex:1;min-width:150px;background:var(--neutro);color:var(--navy);border-radius:8px;padding:12px;text-align:center}
+  .mix strong{display:block;font-size:32px;font-weight:900}
+  .mix span{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  .nota{background:var(--crema);color:var(--negro);border-left:5px solid var(--amarillo);padding:12px 16px;border-radius:6px;font-size:13px;margin-top:12px}
+  .riesgo{border-left-color:var(--rojo)}
+  .ok{border-left-color:var(--verde)}
+  .diag{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .diag div{background:var(--neutro);color:var(--navy);border-radius:8px;padding:14px 16px}
+  .diag strong{display:block;font-size:22px;font-weight:900;color:var(--navy)}
+  .diag span{font-size:11px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:var(--teal)}
+  .diag em{display:block;font-style:normal;font-size:12px;color:#556;margin-top:3px}
+  .cruce{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin-top:6px}
+  .cruce div{background:var(--neutro);color:var(--negro);border-radius:10px;padding:14px 16px;border-top:4px solid var(--teal)}
+  .cruce h4{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--navy);font-weight:800;margin-bottom:6px}
+  .cruce p{font-size:12.5px;margin:0}
+  .t-sin{background:#e3e5ee;color:#4a5168}
+  tr.alto td{border-left:4px solid var(--amarillo)}
+  ul{padding-left:20px}
+  li{margin-bottom:5px;font-size:13.5px}
+  .card p{font-size:14px;margin-bottom:9px}
+  /* Ajustes sobre la marcha: entradas y viñetas desplegables (las arma colapsarAjustes()) */
+  .ajustes-bar{display:flex;justify-content:flex-end;margin:-6px 0 10px}
+  .ajustes-toggle{background:none;border:1px solid var(--amarillo);color:var(--amarillo);font-family:inherit;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;cursor:pointer}
+  .ajustes-toggle:hover{background:var(--amarillo);color:var(--navy)}
+  .ajuste{border-top:1px solid rgba(33,60,125,.14)}
+  .card > .ajuste:first-of-type{border-top:none}
+  .ajuste summary,.ajuste-li summary{cursor:pointer;list-style:none;position:relative;padding-left:22px}
+  .ajuste summary::-webkit-details-marker,.ajuste-li summary::-webkit-details-marker{display:none}
+  .ajuste summary::before,.ajuste-li summary::before{content:"";position:absolute;left:4px;width:0;height:0;border-left:6px solid var(--navy);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;transition:transform .15s}
+  .ajuste[open]>summary::before,.ajuste-li[open]>summary::before{transform:rotate(90deg)}
+  .ajuste>summary{padding-top:12px;padding-bottom:12px;font-size:14.5px;color:var(--navy)}
+  .ajuste>summary::before{top:19px}
+  .ajuste>summary .ajuste-n{font-size:12px;font-weight:400;color:#6b7390;margin-left:6px}
+  .ajuste-body{padding:0 0 12px 22px}
+  .ajuste-body>ul{list-style:none;padding-left:0}
+  .ajuste-li{margin-bottom:2px}
+  .ajuste-li>summary{padding-top:4px;padding-bottom:4px}
+  .ajuste-li>summary::before{top:10px;border-left-color:var(--teal)}
+  .ajuste-li>summary:hover b{text-decoration:underline}
+  .ajuste-li>div{padding:2px 0 8px 22px;color:#2b3147}
+  footer{border-top:2px solid var(--teal);padding-top:16px;margin-top:40px;font-size:12px;color:var(--teal)}
+  footer b{color:var(--amarillo)}
+  @media print{
+    body{background:#fff;color:#000;padding:0;font-size:11px}
+    header h1{color:#213C7D}
+    h2{color:#213C7D}
+    .card,.pilar,table{box-shadow:none}
+    th{background:#e6e9f2;color:#213C7D}
+    section{page-break-inside:avoid}
+    table{page-break-inside:auto;font-size:9.5px}
+    tr{page-break-inside:avoid}
+    footer{color:#213C7D}
+    footer b{color:#213C7D}
+    @page{size:letter portrait;margin:12mm}
+  }
+
+  /* ── Gate (admins + Ventas y Mercadeo) ── */
+  #cmg-gate-loader{
+    position:fixed; inset:0; background:var(--navy); z-index:999;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:12px;
+  }
+  #cmg-gate-loader .spinner{
+    width:34px; height:34px; border-radius:50%;
+    border:3px solid rgba(255,255,255,.15); border-top-color:var(--amarillo);
+    animation:spin .8s linear infinite;
+  }
+  #cmg-gate-loader p{font-size:13px; color:rgba(255,255,255,.65);}
+  @keyframes spin{ to{transform:rotate(360deg);} }
+  #cmg-gate-content{display:none;}
+
+  .month-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .month-picker label{color:var(--teal);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .month-picker select{
+    font-family:inherit;font-weight:800;font-size:15px;color:var(--navy);background:var(--neutro);
+    border:2px solid var(--amarillo);border-radius:20px;padding:7px 36px 7px 16px;cursor:pointer;
+    -webkit-appearance:none;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23213C7D' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+  }
+  .mes-block{display:none}
+  .mes-block.activo{display:block}
+  .estado-mes{display:inline-block;background:var(--teal);color:#fff;font-size:10px;font-weight:800;
+    letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-top:4px}
+  .estado-mes.cerrado{background:#6b7290}
+  .estado-mes.pendiente{background:var(--amarillo);color:var(--navy)}
+  .estado-mes.aprobado{background:#4E8273}
+  @media print{ .month-picker{display:none} .mes-block{display:block !important} }
+  .adm-bar{
+    max-width:1180px; margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:flex-end; gap:12px;
+  }
+  .adm-bar .who{font-size:12px; color:rgba(255,255,255,.65);}
+  .adm-bar .who strong{color:var(--amarillo);}
+  .adm-bar button{
+    border:1px solid rgba(255,255,255,.25); background:transparent; color:rgba(255,255,255,.75);
+    border-radius:20px; padding:6px 16px; font-size:12px; font-weight:600;
+    cursor:pointer; font-family:inherit; transition:all .18s;
+  }
+  .adm-bar button:hover{background:rgba(255,255,255,.1); color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:1100px;margin:0 auto">
+  <header>
+    <h1>Plan de contenido<br>Enero 2027</h1>
+    <div><span class="estado-mes pendiente">Pendiente de aprobación</span></div>
+    <div class="sub"><b>Chequeo de año nuevo: consulta y laboratorio en la misma visita.</b> Elaborado con diciembre al 24 (Yalo y Sheet HISTOGRAMA al 24, libro de Finanzas al 23) y el Panel de Ads con corte al 25, con noviembre cerrado y enero 2026 como referencia de temporada · Emitido el 25 de diciembre de 2026 · <b>Pendiente de aprobación de la Dirección</b> · Cubre del 1 al 31 de enero</div>
+  </header>
+  <!-- ══════════════════ ENERO 2027 · PENDIENTE DE APROBACIÓN ══════════════════ -->
+  <div class="mes-block activo" data-mes="2027-01">
+
+  <section>
+    <h2>Ajustes sobre la marcha</h2>
+    <div class="card">
+      <p><b>25 de diciembre · plan emitido, pendiente de aprobación.</b> Sale siete días antes de que empiece enero, dentro de la ventana del 20 al 25, para que la Dirección lo apruebe y la producción (los dos videos propios y el video que se le pide a City Mall) esté lista a tiempo. El video de City Mall es el que más aprieta: tiene que estar entregado el <b>miércoles 30 de diciembre</b>. Todavía no hay ajustes. Cuando se apruebe, este plan queda como la versión de referencia y cualquier fila que cambie va a decir qué decía la versión aprobada.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Resumen ejecutivo</h2>
+    <div class="card resumen">
+      <p><b>1.</b> Enero se enfoca en el <b>chequeo de año nuevo</b>: consulta y laboratorio en la misma visita, el promocional del mes en el video de City Mall. Cauterización y extracción de uña, los dos servicios que invierten y venden, sostienen la pauta.</p>
+      <p><b>2.</b> El dato que lo obliga: laboratorio crece cuatro meses seguidos sin pauta, de L36,706.75 en septiembre a <b>L46,226.00 al 24 de diciembre</b> (+49.3% por día contra noviembre), y consulta es la línea más grande del año (17.4% de lo facturado). Además, enero igualó o superó a diciembre en los dos últimos años (+0.5% en 2025 y +10.2% en 2026).</p>
+      <p><b>3.</b> La meta del mes es <b>L475,000</b>, es decir <b>1.2 personas atendidas más por día</b> que en diciembre, 38 en el mes. Sale de la brecha de L27,744.85 entre la meta y el ritmo de diciembre llevado a 31 días (L14,427.59 × 31 = L447,255.15, estimado), dividida entre el ticket de L732.05.</p>
+      <p><b>4.</b> <b>No queda nada congelado.</b> La Dirección confirmó el 25 de diciembre que hay insumo para todos los servicios y que no hay promociones comprometidas. Sueroterapia no se congela, pero sale de la pauta: en diciembre su campaña costó L28.47 por conversación, 2.7 veces lo que costaron las otras cuatro juntas.</p>
+      <p><b>5.</b> El riesgo principal es <b>el tiempo del video de City Mall</b>: el plan sale el 25 de diciembre y el video tiene que estar entregado el miércoles 30 para publicarse el lunes 4, así que la aprobación tiene que llegar antes del <b>lunes 28</b>. El segundo riesgo es la pauta: diciembre ya va en el 112.6% de lo aprobado.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Diagnóstico de diciembre al 24 · la venta sube, los sueros se caen, el laboratorio crece solo</h2>
+    <div class="diag">
+      <div><span>Venta al 24 de diciembre</span><strong>L346,262.05</strong><em>proyección a 31 días L447,255 (estimada) · noviembre L400,687.85</em></div>
+      <div><span>Promedio diario</span><strong>L14,427.59</strong><em>meta L13,441 · +8.0% vs noviembre · el libro al 23 dice L14,741.22</em></div>
+      <div><span>Ticket promedio</span><strong>L732.05</strong><em>meta L750 · noviembre L712.97 · el libro dice L748.48</em></div>
+      <div><span>Personas atendidas por día</span><strong>19.71</strong><em>meta 18.4 · 473 en 24 días · noviembre 18.73 · el libro dice 19.83</em></div>
+      <div><span>Días bajo L10,500</span><strong>6 de 24</strong><em>25.0% · noviembre 23.3% (7 de 30)</em></div>
+      <div><span>Días con meta de suero</span><strong>1 de 24</strong><em>noviembre 7 de 30 · meta L3,064/día</em></div>
+    </div>
+    <div class="nota"><b>Fuente del diagnóstico:</b> el plan se hace antes de que cierre diciembre, así que usa el mes en curso <b>hasta el jueves 24</b>, último día cerrado: Yalo y el Sheet HISTOGRAMA cuadran al centavo (L346,262.05, 473 facturas), y el libro de Finanzas llega al 23 (Última Actualización 23/12/2026, L339,048.05, igual que las otras dos fuentes a esa fecha). El Panel de Ads llega al 25 y el cruce de pauta contra venta se recorta al 24. Noviembre es el último mes cerrado y <b>enero 2026</b> es la referencia de temporada. Las proyecciones a 31 días son estimadas: si el cierre real cambia una cifra, entra como ajuste sobre la marcha.</div>
+    <div class="nota"><b>El jueves es el día más flojo entre semana dos meses seguidos.</b> En diciembre, los jueves promedian <b>L11,900.06</b> (3, 10, 17 y 24, con el 3 y el 24 bajo el piso) y los domingos <b>L10,819.50</b> (6, 13 y 20, con el 13 y el 20 bajo el piso). En noviembre los jueves promediaron <b>L9,317.03</b>, el peor día de la semana, con el 19 en L5,953.50. El martes es el más fuerte de diciembre (<b>L18,098.45</b>, con el mar 15 en L25,074.75) y el libro marca el lunes como día fuerte. El pago público del 20 cayó domingo y cerró en L7,905.00: en enero cae <b>miércoles</b>, así que vuelve a ser el día de mayor potencial.</div>
+    <div class="nota"><b>Enero es temporada alta, febrero no.</b> Enero 2025 facturó L426,322.60 (+0.5% sobre diciembre 2024) y enero 2026 <b>L440,023.30</b> (+10.2% sobre diciembre 2025), el segundo mejor mes de 2026. Ese enero lo empujaron los sueros (<b>L89,700.00</b>, su mejor mes del año) y la cauterización (L59,550.00). Febrero cayó las dos veces: −8.9% en 2025 y −23.7% en 2026.</div>
+
+    <h2 style="margin-top:24px">Pilares y servicios · qué se movió</h2>
+    <table>
+      <thead><tr><th>Línea</th><th>Enero 2026</th><th>Noviembre</th><th>Diciembre al 24</th><th>Venta/día vs nov</th><th>Lectura</th></tr></thead>
+      <tbody>
+        <tr><td><b>Servicios pilares</b></td><td>L104,350.00</td><td>L85,070.00</td><td>L94,060.00</td><td style="color:#4E8273;font-weight:700">+38.2%</td><td>Los cuatro servicios con pauta venden más por día</td></tr>
+        <tr><td><b>Sueroterapias</b></td><td>L89,700.00</td><td>L39,900.00</td><td>L20,800.00</td><td style="color:#F20F10;font-weight:700">−34.8%</td><td>De su mejor mes a su peor: la pauta de diciembre no la levantó</td></tr>
+        <tr><td><b>Laboratorio</b></td><td>L52,674.15</td><td>L38,707.00</td><td>L46,226.00</td><td style="color:#4E8273;font-weight:700">+49.3%</td><td>Cuatro meses seguidos al alza, sin pauta</td></tr>
+        <tr><td><b>Consultas</b></td><td>L67,950.00</td><td>L72,795.00</td><td>L65,055.00</td><td style="color:#4E8273;font-weight:700">+11.7%</td><td>205 consultas al 24 · 17.4% de lo facturado en el año</td></tr>
+        <tr><td><b>Jornada extendida</b></td><td>—</td><td>L23,357.00</td><td>L37,161.60 (al 23)</td><td style="color:#4E8273;font-weight:700">+107.5%</td><td>10.96% de la venta, sin pauta · superávit de L17,648.08</td></tr>
+        <tr><td>Cauterización</td><td>L59,550.00</td><td>L29,820.00</td><td>L42,610.00</td><td style="color:#4E8273;font-weight:700">+78.6%</td><td>ROAS 13.92x · frecuencia del anuncio 2.49</td></tr>
+        <tr><td>Extracción de uña</td><td>L20,000.00</td><td>L21,650.00</td><td>L22,950.00</td><td style="color:#4E8273;font-weight:700">+32.5%</td><td>Cuatro meses al alza · ROAS 9.75x</td></tr>
+        <tr><td>Lavado de oído</td><td>L20,800.00</td><td>L22,800.00</td><td>L19,400.00</td><td style="color:#4E8273;font-weight:700">+6.4%</td><td>La conversación más barata (L8.88) · vende 14.2% de lo que conversa</td></tr>
+        <tr><td>Electrocardiograma</td><td>L4,000.00</td><td>L10,800.00</td><td>L9,100.00</td><td style="color:#4E8273;font-weight:700">+5.3%</td><td>Sin venta desde el 18 · vende 11.8% de lo que conversa</td></tr>
+        <tr><td>Suero Boost</td><td>L33,750.00</td><td>L22,950.00</td><td>L10,800.00</td><td style="color:#F20F10;font-weight:700">−41.2%</td><td>El suero de más venta, a la mitad de su ritmo</td></tr>
+        <tr><td>Suero Oxigenador</td><td>L16,200.00</td><td>L7,700.00</td><td>L5,600.00</td><td style="color:#F20F10;font-weight:700">−9.1%</td><td>Estable y bajo</td></tr>
+        <tr><td>Suero Complejo B</td><td>L17,250.00</td><td>L4,250.00</td><td>L3,400.00</td><td>0.0%</td><td>Igual por día que noviembre</td></tr>
+        <tr><td>Suero Vitamina C</td><td>L5,400.00</td><td>L5,000.00</td><td>L1,000.00</td><td style="color:#F20F10;font-weight:700">−75.0%</td><td>Producto pequeño · funciona mejor en combo</td></tr>
+        <tr><td>Suero Glutathione</td><td>L1,500.00</td><td>L8,250.00</td><td>L0.00</td><td style="color:#F20F10;font-weight:700">−100%</td><td>Sin venta en diciembre · sondeo</td></tr>
+      </tbody>
+    </table>
+    <div class="nota"><b>Sobre la tabla:</b> la venta por servicio sale de las pestañas diarias del Sheet HISTOGRAMA y de su tabla mensual; consultas y laboratorio, de la pestaña de pilares. La base de noviembre de sueros no cuadra entre fuentes: las pestañas diarias suman <b>L39,900.00</b> y la tabla mensual L49,050.00 (la de abajo, por suero). La tabla usa la suma de las pestañas diarias para la línea, como el Panel de Ads. Enero 2026 no trae jornada extendida porque el libro todavía no la separaba.</div>
+
+    <h2 style="margin-top:24px">Cruce de pauta contra venta · 1 al 24 de diciembre</h2>
+    <div class="cruce">
+      <div><h4>Invierte y vende · sostener</h4><p><b>Cauterización:</b> L3,060.99 de pauta, L42,610 de venta, <b>ROAS 13.92x</b>, el mejor del canasto, con la frecuencia del anuncio en 2.49: necesita creativo nuevo.<br><b>Extracción de uña:</b> L2,352.88, L22,950, <b>ROAS 9.75x</b>, y vende el 27.0% de lo que conversa (21.1% en noviembre).</p></div>
+      <div><h4>Invierte y no vende · problema de cierre</h4><p><b>Electrocardiograma:</b> L1,666.41, L9,100, <b>ROAS 5.46x</b>, sin un electrocardiograma en caja desde el vie 18. Vende el 11.8% de lo que conversa, casi igual que en noviembre (11.4%). <b>Lavado de oído:</b> L3,079.76, L19,400, ROAS 6.30x, con 342 conversaciones a L8.88 y el 14.2% convertido (14.5% en noviembre). Las dos son regla P11. <b>Sueroterapia:</b> L4,688.31 del 2 al 15, ROAS 4.44x, pausada el 16.</p></div>
+      <div><h4>Vende sin invertir · amplificar</h4><p><b>Laboratorio:</b> L46,226 sin pauta, +49.3% por día. <b>Consultas:</b> L65,055, +11.7% por día. <b>Jornada nocturna:</b> L37,161.60 al 23, +107.5% por noche, sin pauta desde el 10 de noviembre. Las tres reciben contenido orgánico, no pauta.</p></div>
+      <div><h4>Ni invierte ni vende · hueco de catálogo</h4><p><b>Glutathione</b> (sin venta en diciembre), <b>Vitamina C</b> (L1,000) y los servicios sin desglose propio — prueba de embarazo, citología de base líquida y aplicaciones IM e IV — van con peso mínimo de sondeo (regla P10). La citología entra con dos piezas por el Día de la Mujer Hondureña.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mix del mes</h2>
+    <div class="mix">
+      <div><strong>45%</strong><span>Educativo / preventivo</span></div>
+      <div><strong>35%</strong><span>Promocional</span></div>
+      <div><strong>20%</strong><span>Emocional / comunidad</span></div>
+    </div>
+    <div class="nota"><b>Justificación numérica (regla P5):</b> el bloque promocional sube <b>5 puntos</b> sobre la base 50/30/20 porque los días bajo el piso pasaron de <b>23.3% (7 de 30) en noviembre a 25.0% (6 de 24) al 24 de diciembre</b>, justo en el disparador, y los días que faltan son de los que más cayeron este mes: Navidad, el domingo 27 y el 31. Si el 25 y el 31, días cortos como la Nochebuena (L7,214.00), quedan bajo el piso, diciembre cierra en <b>8 de 31 (25.8%, estimado)</b>, sobre el 25% de la regla. Sube 5 y no 10 porque queda menos de un punto arriba del disparador. Diciembre subió 10 con 36.8% al 19 de noviembre, que terminó en 23.3%. La brecha contra la meta (L27,744.85 sobre la proyección de diciembre) equivale a <b>37.9 personas más en el mes</b> al ticket de L732.05, <b>1.2 por día operado</b>.</div>
+    <div class="nota ok"><b>Dónde se anclan los puntos extra:</b> el jueves fue el día más débil entre semana en noviembre (L9,317.03 de promedio) y en diciembre (L11,900.06). Las piezas promocionales que caen fuera de los tramos de pago van en el <b>jueves 7</b>, el <b>jueves 14</b> y el <b>jueves 28</b>. Los domingos no llevan pieza de feed por diseño: van con historias.</div>
+    <div class="nota riesgo"><b>La regla P6 sigue activa.</b> El ticket quedó bajo la meta de L750 dos meses seguidos: L728.00 en noviembre y L748.48 al 23 de diciembre según el libro (L712.97 y L732.05 en el Sheet). <b>Las 9 piezas promocionales son combos</b>: un servicio con consulta L300 en la misma visita, cada uno a su precio de lista. Ninguna pieza ofrece descuento.</div>
+    <div class="nota"><b>Reparto real del calendario:</b> 26 piezas de feed — 12 educativas, 9 promocionales y 5 emocionales, es decir 46.2% / 34.6% / 19.2%. Es el 45/35/20 del mes redondeado a piezas enteras. <b>Dentro del bloque de sueroterapia</b> (4 piezas) van 3 educativas y 1 promocional: 75% educativo, sobre el 60% que pide la regla P7.</div>
+  </section>
+
+  <section>
+    <h2>Pilares del mes · cinco pilares, 100% del calendario</h2>
+    <div class="grid">
+      <div class="pilar">
+        <span class="peso">6 de 26 piezas · 23%</span>
+        <h3>1 · Chequeo de año nuevo</h3>
+        <p><b>Necesidad:</b> laboratorio crece cuatro meses seguidos sin pauta (+49.3% por día en diciembre) y consulta es la línea más grande del año (17.4%). Enero abre el año y trae el Día de la Mujer Hondureña el lunes 25. Es el promocional mensual.</p>
+        <p><b>Servicios:</b> consulta médica L300, exámenes de laboratorio (cotiza), citología de base líquida L500 en sondeo.</p>
+        <p class="regla">Promocional mensual (City Mall) · reglas P2, P4, P8 y P10 · presencia semanal de consulta, laboratorio repartido en seis piezas y en la franja de 6 AM a 10 AM</p>
+      </div>
+      <div class="pilar">
+        <span class="peso">7 de 26 piezas · 27%</span>
+        <h3>2 · Procedimientos de una visita</h3>
+        <p><b>Necesidad:</b> cauterización (L42,610.00, +78.6% por día, ROAS 13.92x) y extracción de uña (cuatro meses al alza, +32.5%, ROAS 9.75x) son los servicios que invierten y venden. Cauterización llega a frecuencia 2.49 y pide creativo nuevo.</p>
+        <p><b>Servicios:</b> cauterización L200 por lesión y extracción de uña L500, con consulta L300 en las piezas promocionales.</p>
+        <p class="regla">Reglas P4 y P6 · el mayor peso del calendario, con extracción de uña repartida en tres piezas (7, 19 y 29) y nunca en una sola fecha</p>
+      </div>
+      <div class="pilar">
+        <span class="peso">5 de 26 piezas · 19%</span>
+        <h3>3 · Cerrar lo que ya conversa</h3>
+        <p><b>Necesidad:</b> lavado de oído trae las conversaciones más baratas de la cuenta y convierte el 14.2%; electrocardiograma convierte el 11.8% y no vende desde el 18. Las dos tienen el costo bajo y el cierre bajo.</p>
+        <p><b>Servicios:</b> lavado de oído L400 y electrocardiograma L500, con consulta L300 en las piezas promocionales.</p>
+        <p class="regla">Reglas P11 y P8 · piezas de objeción (qué se siente, cuánto dura, cuándo hay resultado) y flujo de WhatsApp, no más alcance</p>
+      </div>
+      <div class="pilar">
+        <span class="peso">4 de 26 piezas · 15%</span>
+        <h3>4 · Energía después de las fiestas</h3>
+        <p><b>Necesidad:</b> los sueros cayeron de L89,700 en enero 2026, su mejor mes, a L20,800 al 24 de diciembre. La pauta con Extrafinanciamiento Ficohsa no levantó la línea (ROAS 4.44x). Enero es su temporada: va con ángulo nuevo y sin pauta.</p>
+        <p><b>Servicios:</b> Oxigenador L700, Boost L1350, Complejo B L850 y Vitamina C L1000, con consulta L300 en la pieza promocional. Glutathione L1500 en sondeo por historias.</p>
+        <p class="regla">Reglas P7 (75% educativo dentro del bloque) y P10 · Glutathione</p>
+      </div>
+      <div class="pilar">
+        <span class="peso">4 de 26 piezas · 15%</span>
+        <h3>5 · Comunidad CMG</h3>
+        <p><b>Necesidad:</b> el bloque emocional se mantiene por marca: no hay dato que lo mueva. Año Nuevo, el equipo, la familia en City Mall y el cierre de enero.</p>
+        <p><b>Servicios:</b> consulta médica L300, horario sin cita y parqueo.</p>
+        <p class="regla">Mix base · el 20% emocional se completa con la pieza del 25 (Día de la Mujer Hondureña), que va en el pilar 1</p>
+      </div>
+    </div>
+    <div class="nota"><b>Franja nocturna (regla P9):</b> la jornada extendida llegó a <b>10.96% de la venta</b> al 23 de diciembre, sobre el 10%, así que la regla ya no obliga. Igual, 5 de las 26 piezas (2, 7, 14, 28 y 29) dicen «sin cita, por orden de llegada, hasta las 10 PM», porque es lo que sostiene esa jornada sin pauta, y sus historias se programan después de las 5 PM. <b>Horario confirmado por la Dirección:</b> de lunes a sábado de 6 AM a 10 PM, domingo de 8 AM a 6 PM, y el <b>viernes 1 de enero de 8 AM a 6 PM</b> (confirmado el 25 de diciembre).</div>
+  </section>
+
+  <section>
+    <h2>Regla de producción · 3 videos en el mes</h2>
+    <div class="card">
+      <p>Cada mes lleva <b>exactamente 3 videos</b>: dos propios y uno que se le pide a la community manager de City Mall, que siempre es el promocional mensual. Todo lo demás es foto real, carrusel, post educativo, Plantilla A o historias. El loop del TV de sala de espera es un montaje de slides y no cuenta como video.</p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Video</th><th>Quién lo produce</th><th>Pieza</th><th>Publicación</th><th>Entrega a más tardar</th><th>Por qué este</th></tr></thead>
+        <tbody>
+          <tr style="background:#FDD22C"><td><b>Promocional mensual</b></td><td><b>Community manager de City Mall</b></td><td>Chequeo de año nuevo: consulta + laboratorio</td><td>Lunes 4 ene</td><td><b>Miércoles 30 dic</b></td><td>Promocional definido por la Dirección el 25 de diciembre. Laboratorio crece cuatro meses sin pauta y consulta es la línea más grande del año.</td></tr>
+          <tr><td>Video propio 1</td><td>CMG</td><td>Cauterización · la visita de principio a fin, creativo nuevo</td><td>Martes 12 ene</td><td>Jueves 7 ene</td><td>El servicio que mejor vende con pauta tiene el anuncio en frecuencia 2.49: el mismo video sirve de creativo nuevo para la campaña.</td></tr>
+          <tr><td>Video propio 2</td><td>CMG</td><td>Electrocardiograma · cómo es, cuánto dura y cuándo tienes el resultado</td><td>Lunes 18 ene</td><td>Miércoles 13 ene</td><td>Es el cierre más bajo de la cuenta (11.8%) y no vende desde el 18 de diciembre: el video responde la duda antes del chat y también va de creativo.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:12px"><b>Encargo a la community manager de City Mall.</b> Video vertical 9:16, de 20 a 30 segundos. <b>Mensaje central:</b> «Arranca 2027 sabiendo cómo estás: tu consulta y tus exámenes de laboratorio en la misma visita, sin cita, en City Mall». <b>Precio:</b> consulta L300; los exámenes no llevan cifra porque varían según el examen, así que el video invita a cotizar por WhatsApp. <b>Datos que tienen que aparecer:</b> laboratorio en ayunas de 6 AM a 10 AM, sin cita, parqueo, WhatsApp +504 3155-5162 y la ubicación en City Mall. <b>Publicación:</b> lunes 4 de enero. <b>Entrega a más tardar:</b> miércoles 30 de diciembre. Se repite en historias el 9, el 15 y el 20, y sus cuadros entran al loop del TV de sala de espera.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Calendario día por día · 1 al 31 de enero</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Fecha</th><th>Día</th><th>Pilar</th><th>Servicio</th><th>Tipo</th><th>Formato</th><th>Titular propuesto</th><th>CTA</th><th>Canal</th></tr></thead>
+      <tbody>
+        <tr><td>1 ene</td><td>Viernes</td><td>5</td><td>Año Nuevo · consulta</td><td><span class="tag t-emo">Emocional</span></td><td>Post foto real del equipo</td><td>Feliz 2027 de parte de todo el equipo de CMG: este año también cuidamos de tu salud</td><td>Hoy te atendemos de 8 AM a 6 PM, sin cita</td><td>Facebook, Instagram, historias</td></tr>
+        <tr style="background:#FFF6DC"><td>2 ene</td><td>Sábado</td><td>2</td><td>Cauterización + consulta</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Empieza el año sin esa verruga: consulta L300 y cauterización L200 por lesión, en una sola visita</td><td>Ven sin cita, por orden de llegada, hasta las 10 PM</td><td>Facebook, Instagram, historias después de 5 PM</td></tr>
+        <tr><td>3 ene</td><td>Domingo</td><td>1</td><td>Laboratorio</td><td><span class="tag t-sin">Sólo historias</span></td><td>Historias · <b>sondeo</b></td><td>Sin pieza de feed: domingo. Historias: «¿Cuándo fue tu último chequeo? Enero es buen mes para saber cómo estás»</td><td>Escríbenos y cotiza tus exámenes · domingo de 8 AM a 6 PM</td><td>Historias</td></tr>
+        <tr style="background:#FDD22C"><td><b>4 ene</b></td><td><b>Lunes</b></td><td>1</td><td>Consulta + laboratorio · chequeo de año nuevo</td><td><span class="tag t-promo">Promocional</span></td><td><b>Video · City Mall</b> (promocional mensual)</td><td>Tu chequeo de año nuevo: consulta L300 y tus exámenes de laboratorio en la misma visita</td><td>Cotiza tus exámenes por WhatsApp y ven en ayunas de 6 AM a 10 AM</td><td>Facebook, Instagram, historias, TV sala de espera</td></tr>
+        <tr><td>5 ene</td><td>Martes</td><td>4</td><td>Suero Oxigenador Cerebral</td><td><span class="tag t-edu">Educativo</span></td><td>Carrusel</td><td>Volver al trabajo después de las fiestas: qué es el suero oxigenador y a quién se le recomienda</td><td>Pregúntanos por WhatsApp si es para ti · L700</td><td>Facebook, Instagram</td></tr>
+        <tr><td>6 ene</td><td>Miércoles</td><td>1</td><td>Laboratorio</td><td><span class="tag t-edu">Educativo</span></td><td>Post educativo</td><td>Después de las cenas de diciembre: tres exámenes que conviene hacerte en enero</td><td>Cotiza tus exámenes por WhatsApp y ven en ayunas de 6 AM a 10 AM</td><td>Facebook, Instagram</td></tr>
+        <tr style="background:#FFF6DC"><td>7 ene</td><td>Jueves</td><td>2</td><td>Extracción de uña + consulta</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Empieza enero sin esa uña enterrada: consulta L300 y extracción L500 en la misma visita</td><td>Ven sin cita, por orden de llegada, hasta las 10 PM</td><td>Facebook, Instagram, historias después de 5 PM</td></tr>
+        <tr><td>8 ene</td><td>Viernes</td><td>3</td><td>Lavado de oído</td><td><span class="tag t-edu">Educativo</span></td><td>Carrusel · objeciones</td><td>Lavado de oído: qué se siente, cuánto dura y cuándo lo necesitas</td><td>Escríbenos tus dudas por WhatsApp antes de venir · L400</td><td>Facebook, Instagram</td></tr>
+        <tr><td>9 ene</td><td>Sábado</td><td>5</td><td>Consulta médica</td><td><span class="tag t-emo">Emocional</span></td><td>Post foto real del equipo</td><td>Empezamos enero con el mismo equipo de siempre: médicos y enfermería que cuidan de tu familia</td><td>Ven sin cita: de lunes a sábado de 6 AM a 10 PM</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>10 ene</td><td>Domingo</td><td>2</td><td>Cauterización</td><td><span class="tag t-sin">Sólo historias</span></td><td>Historias</td><td>Sin pieza de feed: domingo. Historias: «Verrugas: por qué conviene revisarlas a tiempo»</td><td>Escríbenos y te contamos cómo es la cauterización · domingo de 8 AM a 6 PM</td><td>Historias</td></tr>
+        <tr><td>11 ene</td><td>Lunes</td><td>1</td><td>Citología de base líquida</td><td><span class="tag t-edu">Educativo</span></td><td>Post educativo</td><td>Citología de base líquida: qué es, cada cuánto conviene hacerla y cómo prepararte</td><td>Ven sin cita y hazte tu citología · L500</td><td>Facebook, Instagram</td></tr>
+        <tr><td>12 ene</td><td>Martes</td><td>2</td><td>Cauterización</td><td><span class="tag t-edu">Educativo</span></td><td><b>Video propio</b></td><td>Así es una cauterización en CMG: en una sola visita y sin cita</td><td>Ven sin cita, por orden de llegada · L200 por lesión</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>13 ene</td><td>Miércoles</td><td>4</td><td>Suero Boost</td><td><span class="tag t-edu">Educativo</span></td><td>Post educativo</td><td>Suero Boost: para quién es, cuánto dura la aplicación y qué puedes esperar</td><td>Pregúntanos por WhatsApp cuál suero va contigo · L1350</td><td>Facebook, Instagram</td></tr>
+        <tr style="background:#FFF6DC"><td>14 ene</td><td>Jueves</td><td>3</td><td>Lavado de oído + consulta</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>¿Oído tapado desde las fiestas? Consulta L300 y lavado de oído L400 en la misma visita</td><td>Ven sin cita, por orden de llegada, hasta las 10 PM</td><td>Facebook, Instagram, historias después de 5 PM</td></tr>
+        <tr style="background:#FFF6DC"><td>15 ene</td><td>Viernes</td><td>3</td><td>Consulta + electrocardiograma</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Revisa tu corazón en una sola visita: consulta L300 y electrocardiograma L500, el mismo día</td><td>Ven sin cita: de lunes a sábado de 6 AM a 10 PM</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>16 ene</td><td>Sábado</td><td>5</td><td>Consulta médica · familia</td><td><span class="tag t-emo">Emocional</span></td><td>Post foto real</td><td>Cuidar de tu salud también es cuidar de los tuyos: ven con tu familia, sin cita</td><td>Ven sin cita y con parqueo, en City Mall</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>17 ene</td><td>Domingo</td><td>4</td><td>Suero Glutathione</td><td><span class="tag t-sin">Sólo historias</span></td><td>Historias · <b>sondeo</b></td><td>Sin pieza de feed: domingo. Historias: «Suero Glutathione: qué es y a quién se le recomienda». L1500</td><td>Escríbenos y te decimos si es para ti · domingo de 8 AM a 6 PM</td><td>Historias</td></tr>
+        <tr><td>18 ene</td><td>Lunes</td><td>3</td><td>Electrocardiograma</td><td><span class="tag t-edu">Educativo</span></td><td><b>Video propio</b></td><td>Cómo es un electrocardiograma en CMG: sin agujas, en pocos minutos y el mismo día</td><td>Ven sin cita y te lo hacemos el mismo día · L500</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>19 ene</td><td>Martes</td><td>2</td><td>Extracción de uña</td><td><span class="tag t-edu">Educativo</span></td><td>Post educativo</td><td>Uña enterrada: tres señales de que ya no conviene esperar</td><td>Escríbenos tus dudas por WhatsApp o ven sin cita · L500</td><td>Facebook, Instagram</td></tr>
+        <tr style="background:#FDD22C"><td><b>20 ene</b></td><td><b>Miércoles</b></td><td>1</td><td>Consulta + laboratorio · día de pago</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Día de pago: tu chequeo de año nuevo con consulta L300 y tus exámenes de laboratorio en la misma visita</td><td>Cotiza por WhatsApp y ven en ayunas desde las 6 AM</td><td>Facebook, Instagram, historias cada tres horas desde las 6 AM</td></tr>
+        <tr><td>21 ene</td><td>Jueves</td><td>4</td><td>Sueroterapia</td><td><span class="tag t-edu">Educativo</span></td><td>Carrusel</td><td>Sueroterapia en CMG, paso a paso: la valoración médica, la aplicación y cuánto dura</td><td>Pregúntanos por WhatsApp cuál suero va contigo</td><td>Facebook, Instagram</td></tr>
+        <tr><td>22 ene</td><td>Viernes</td><td>3</td><td>Lavado de oído</td><td><span class="tag t-edu">Educativo</span></td><td>Post educativo</td><td>Oído tapado: cuándo es cerilla y por qué no conviene usar hisopos</td><td>Ven sin cita y te lo revisamos · lavado de oído L400</td><td>Facebook, Instagram</td></tr>
+        <tr><td>23 ene</td><td>Sábado</td><td>2</td><td>Cauterización</td><td><span class="tag t-edu">Educativo</span></td><td>Carrusel</td><td>Verrugas, fibromas y lunares: cuáles se pueden cauterizar y cuáles necesitan otra revisión</td><td>Ven sin cita y el médico te dice qué conviene · L200 por lesión</td><td>Facebook, Instagram</td></tr>
+        <tr><td>24 ene</td><td>Domingo</td><td>3</td><td>Electrocardiograma</td><td><span class="tag t-sin">Sólo historias</span></td><td>Historias · encuesta</td><td>Sin pieza de feed: domingo. Historias: «¿Te has hecho un electrocardiograma alguna vez?»</td><td>Escríbenos y te contamos cómo es · domingo de 8 AM a 6 PM</td><td>Historias</td></tr>
+        <tr><td>25 ene</td><td>Lunes</td><td>1</td><td>Día de la Mujer Hondureña · citología</td><td><span class="tag t-emo">Emocional</span></td><td>Post foto real del equipo</td><td>Hoy celebramos a la mujer hondureña: cuidar de ti también va primero</td><td>Ven sin cita: consulta L300 y citología de base líquida L500</td><td>Facebook, Instagram, historias</td></tr>
+        <tr style="background:#FFF6DC"><td>26 ene</td><td>Martes</td><td>4</td><td>Suero + consulta</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Retoma el ritmo de enero: tu suero con consulta L300 en la misma visita · Oxigenador L700 o Boost L1350</td><td>Pregúntanos por WhatsApp cuál va contigo y ven sin cita</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>27 ene</td><td>Miércoles</td><td>1</td><td>Consulta médica</td><td><span class="tag t-edu">Educativo</span></td><td>Post educativo</td><td>Qué revisa el médico en un chequeo general y cuándo te pide exámenes</td><td>Ven sin cita · consulta L300</td><td>Facebook, Instagram</td></tr>
+        <tr style="background:#FFF6DC"><td>28 ene</td><td>Jueves</td><td>2</td><td>Cauterización + consulta</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Una visita y listo: consulta L300 y cauterización L200 por lesión</td><td>Ven sin cita, por orden de llegada, hasta las 10 PM</td><td>Facebook, Instagram, historias después de 5 PM</td></tr>
+        <tr style="background:#FFF6DC"><td>29 ene</td><td>Viernes</td><td>2</td><td>Extracción de uña + consulta</td><td><span class="tag t-promo">Promocional</span></td><td>Post foto real · Plantilla A</td><td>Último fin de semana de enero: consulta L300 y extracción de uña L500 en la misma visita</td><td>Ven sin cita, por orden de llegada, hasta las 10 PM</td><td>Facebook, Instagram, historias después de 5 PM</td></tr>
+        <tr><td>30 ene</td><td>Sábado</td><td>5</td><td>Consulta médica · comunidad</td><td><span class="tag t-emo">Emocional</span></td><td>Post foto real del equipo</td><td>Gracias por empezar el año con nosotros: en febrero seguimos cuidando de tu salud</td><td>Ven sin cita y con parqueo, en City Mall</td><td>Facebook, Instagram, historias</td></tr>
+        <tr><td>31 ene</td><td>Domingo</td><td>1</td><td>Consulta médica</td><td><span class="tag t-sin">Sólo historias</span></td><td>Historias</td><td>Sin pieza de feed: domingo. Historias: «Último día de enero: hoy también te atendemos»</td><td>Ven sin cita · domingo de 8 AM a 6 PM</td><td>Historias</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="nota"><b>Barras amarillas:</b> el <b>lunes 4</b> es el promocional mensual (video de City Mall), el primer lunes del año, cuando la gente vuelve a la rutina. El <b>miércoles 20</b> es el pago de empleados públicos: sale desde temprano con el chequeo y el video de City Mall en historias cada tres horas desde las 6 AM, la hora en que abre el laboratorio.</div>
+    <div class="nota"><b>Filas en crema:</b> las otras 7 piezas promocionales, todas combos de un servicio con consulta a precio de lista (regla P6). Los <b>anclajes de la regla P5</b> van en los jueves 7, 14 y 28, y el resto sigue el mapa de liquidez: eco del pago (2 y 4), quincena (15), pago público (20), ventana alta para el suero (26) y cierre de mes (29). El valle del 6 al 14 es educativo salvo los dos jueves.</div>
+    <div class="nota riesgo"><b>El plan necesita aprobación antes del lunes 28 de diciembre.</b> Sin aprobación no se puede pedir el video a City Mall, y su entrega límite es el miércoles 30. Si se aprueba tarde, el promocional mensual pasa del lunes 4 al <b>miércoles 20</b> (pago público), donde reemplaza a la foto de Plantilla A, y el 4 sale como post foto real con el mismo titular, sin agregar ningún video.</div>
+  </section>
+
+  <section>
+    <h2>Cadencia semanal · 26 piezas de feed</h2>
+    <table>
+      <thead><tr><th>Semana</th><th>Feed</th><th>Promocional</th><th>Educativo</th><th>Emocional</th><th>Sólo historias</th><th>Videos</th></tr></thead>
+      <tbody>
+        <tr><td>1 al 3 de enero</td><td>2</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>4 al 10 de enero</td><td>6</td><td>2</td><td>3</td><td>1</td><td>1</td><td>1 (City Mall)</td></tr>
+        <tr><td>11 al 17 de enero</td><td>6</td><td>2</td><td>3</td><td>1</td><td>1</td><td>1 (propio)</td></tr>
+        <tr><td>18 al 24 de enero</td><td>6</td><td>1</td><td>5</td><td>0</td><td>1</td><td>1 (propio)</td></tr>
+        <tr><td>25 al 31 de enero</td><td>6</td><td>3</td><td>1</td><td>2</td><td>1</td><td>0</td></tr>
+        <tr><td><b>Total del mes</b></td><td><b>26</b></td><td><b>9</b></td><td><b>12</b></td><td><b>5</b></td><td><b>5</b></td><td><b>3</b></td></tr>
+      </tbody>
+    </table>
+    <div class="nota">Ninguna semana pasa de 6 piezas de feed. Historias diarias del 1 al 31. Tres videos, ni uno más. Un loop de TV de sala de espera. Dos flujos de WhatsApp, uno nuevo y uno revisado. Las cinco filas de «sólo historias» son los domingos y llevan CTA igual que las demás.</div>
+  </section>
+
+  <section>
+    <h2>Piezas de refuerzo</h2>
+    <div class="card">
+      <p><b>Video del TV de sala de espera.</b> 16:9, de 5 a 6 segundos por slide, transición suave de 0.8 segundos, loop continuo, Ken Burns sutil, música instrumental suave. Se actualizan tres slides: salen sueroterapia con Extrafinanciamiento Ficohsa (su vigencia en enero no está confirmada), el horario de Navidad y el chequeo de fin de año, y entran <b>chequeo de año nuevo: consulta L300 y laboratorio en ayunas de 6 AM a 10 AM</b> (todo el mes, con cuadros del video de City Mall), <b>electrocardiograma el mismo día L500</b> (del 15 al 31) y <b>Día de la Mujer Hondureña: citología de base líquida L500</b> (del 18 al 25). Sale al aire el 1 de enero.</p>
+      <p><b>Historias.</b> Diarias del 1 al 31. Las de franja nocturna se programan después de las 5 PM los días 2, 7, 14, 28 y 29. El 20 lleva refuerzo cada tres horas desde las 6 AM. El video de City Mall se repite en historias el 9, el 15 y el 20. Las de los domingos 3, 10, 17, 24 y 31 son el contenido del día; la del 24 es una encuesta.</p>
+      <p><b>Flujos de WhatsApp.</b> Uno nuevo y uno revisado, los dos a cargo de <code>cmg-whatsapp-cro</code>. El nuevo es el de <b>cotización del chequeo de año nuevo</b>: la persona llega desde el video de City Mall o las piezas del 3, 4, 6 y 20, el flujo le pregunta si busca un chequeo general o exámenes puntuales, le pasa la cotización, le recuerda el ayuno y el horario de laboratorio de 6 AM a 10 AM, y la transfiere con el personal de laboratorio. El revisado es el de <b>lavado de oído</b> (regla P11): 342 conversaciones del 1 al 24 de diciembre y unos 48 lavados en caja (14.2%, estimado por venta sobre conversaciones), igual que en noviembre (14.5%). El flujo tiene que responder las dudas del carrusel del 8 (qué se siente, cuánto dura) y cerrar con el horario sin cita, no con más preguntas. El flujo de sueroterapia de diciembre se queda, sin mencionar Extrafinanciamiento Ficohsa hasta que se confirme, con su transferencia a la Lic. María del Carmen.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Presupuesto de pauta · L13,500 aprobados</h2>
+    <table>
+      <thead><tr><th>Campaña</th><th>Diciembre (gastado al 24)</th><th>Enero</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Cauterizaciones 2026</td><td>L3,060.99</td><td>L4,200</td><td>El mejor ROAS del canasto (13.92x). Al ritmo del 16 al 24 gastaría unos L3,946 en 31 días: sube un poco, sobre el video del 12 como creativo nuevo y no sobre el anuncio actual, que llegó a frecuencia 2.49.</td></tr>
+        <tr><td>Extracción de Uña</td><td>L2,352.88</td><td>L3,300</td><td>Cuatro meses de crecimiento (regla P4), ROAS 9.75x y venta por conversación de 27.0% (21.1% en noviembre). Al ritmo actual gastaría unos L3,032: sube poco.</td></tr>
+        <tr><td>Lavado de Oído</td><td>L3,079.76</td><td>L3,300</td><td>La conversación más barata (L8.88), pero convierte el 14.2%, igual que en noviembre: el problema es de cierre, no de alcance (P11). Baja frente a su ritmo actual (unos L3,968); lo que se mueve es el flujo revisado.</td></tr>
+        <tr><td>Electrocardiograma</td><td>L1,666.41</td><td>L1,200</td><td>Convierte el 11.8% contra el 11.4% de noviembre: el flujo revisado no movió la venta por conversación, y el plan de diciembre dejó dicho que en ese caso la campaña se reducía en enero. Sin venta desde el 18. Baja 43% frente a su ritmo (unos L2,120); el video del 18 entra de creativo.</td></tr>
+        <tr><td>Sueroterapia · Extrafinanciamiento Ficohsa <span style="color:#6b7290">(pausada el 16 dic)</span></td><td>L4,688.31</td><td>L0</td><td>Costó L28.47 por conversación y la línea dio ROAS 4.44x. Sin pauta, del 16 al 24 la línea vendió L683 por día contra L977 del 1 al 15 (L293 menos) y dejó de gastar unos L335 por día (L4,688.31 en 14 días de campaña). Enero va con piezas orgánicas.</td></tr>
+        <tr><td>Horario Extendido · alcance</td><td>L0.00</td><td>L0</td><td>La jornada va en +107.5% por noche sin pauta y en 10.96% de la venta.</td></tr>
+        <tr><td>Cotiza Laboratorio · alcance</td><td>L0.00</td><td>L0</td><td>Laboratorio crece cuatro meses seguidos sin pauta. El promocional del mes va en orgánico, historias y TV.</td></tr>
+        <tr><td><b>Reserva sin asignar</b></td><td>—</td><td>L1,500</td><td>En noviembre la cuenta se pasó 6.8% de lo aprobado y en diciembre va en 12.6%: la reserva cubre ese desvío dentro de los L13,500. Si al 15 la campaña de cauterización queda bajo L8.30 por conversación (su umbral para escalar) con el video nuevo, se le asigna a ella.</td></tr>
+        <tr><td><b>Total</b></td><td><b>L14,848.35</b></td><td><b>L13,500</b></td><td>Al ritmo del 16 al 24 (L421.49 por día), diciembre cerraría cerca de L17,800 (estimado).</td></tr>
+      </tbody>
+    </table>
+    <div class="nota"><b>El monto es referencia, no tope</b>, como en los meses anteriores, y se lee como proporción entre campañas. La diferencia con diciembre es la reserva: las cuatro campañas asignadas suman L12,000, así que un desvío como el de noviembre todavía queda dentro de lo aprobado. Seguir o no con la pauta de diciembre hasta el 31 lo decide la Dirección; este plan no lo cambia.</div>
+  </section>
+
+  <section>
+    <h2>KPIs de enero · punto de partida diciembre al 24</h2>
+    <table>
+      <thead><tr><th>Indicador</th><th>Diciembre al 24</th><th>Meta enero</th><th>Depende de</th></tr></thead>
+      <tbody>
+        <tr><td>Venta total</td><td>L346,262.05 · proyección L447,255 (estimada)</td><td>L475,000</td><td>Todo el calendario</td></tr>
+        <tr><td>Promedio diario</td><td>L14,427.59 (Sheet) · L14,741.22 (libro al 23)</td><td>L15,323</td><td>Pilares 1 y 2</td></tr>
+        <tr><td>Ticket promedio</td><td>L732.05 (Sheet) · L748.48 (libro)</td><td>L750</td><td>Las 9 piezas promocionales en combo (regla P6)</td></tr>
+        <tr><td>Personas atendidas por día</td><td>19.71 (Sheet) · 19.83 (libro)</td><td>20.9</td><td>Pilares 1 y 2 · 1.2 más por día</td></tr>
+        <tr><td>Días bajo L10,500</td><td>6 de 24 · 25.0%</td><td>6 de 31 o menos · 19.4%</td><td>Anclajes de los jueves 7, 14 y 28</td></tr>
+        <tr><td>Laboratorio</td><td>L46,226.00</td><td>L62,000</td><td>Pilar 1 · promocional mensual · sin pauta</td></tr>
+        <tr><td>Consultas</td><td>L65,055.00 (205)</td><td>L86,000</td><td>Pilar 1 · combos con consulta</td></tr>
+        <tr><td>Cauterización</td><td>L42,610.00</td><td>L56,000</td><td>Pilar 2 · video del 12</td></tr>
+        <tr><td>Extracción de uña</td><td>L22,950.00</td><td>L31,000</td><td>Pilar 2 · tres piezas repartidas</td></tr>
+        <tr><td>Lavado de oído</td><td>L19,400.00</td><td>L26,000</td><td>Pilar 3 · flujo revisado</td></tr>
+        <tr><td>Electrocardiograma</td><td>L9,100.00</td><td>L12,000</td><td>Pilar 3 · video del 18</td></tr>
+        <tr><td>Venta por conversación, lavado de oído (estimada)</td><td>14.2%</td><td>18%</td><td>Flujo revisado · carrusel del 8</td></tr>
+        <tr><td>Venta por conversación, electrocardiograma (estimada)</td><td>11.8%</td><td>18%</td><td>Video del 18 · combo del 15</td></tr>
+        <tr><td>Sueroterapias</td><td>L20,800.00</td><td>L35,000</td><td>Pilar 4 · sin pauta</td></tr>
+        <tr><td>Días con meta de suero (L3,064)</td><td>1 de 24</td><td>4 de 31</td><td>Pilar 4</td></tr>
+        <tr><td>Aporte del horario extendido</td><td>10.96% (libro al 23)</td><td>11% o más</td><td>5 piezas con la franja nocturna · sin pauta</td></tr>
+        <tr><td>ROAS de la cuenta</td><td>7.74</td><td>9.0 o más</td><td>Sin pauta de sueros · creativos nuevos</td></tr>
+        <tr><td>Costo por conversación</td><td>L13.16 (al 25) · L10.67 sin sueroterapia</td><td>L11.00 o menos</td><td>Creativos nuevos de cauterización y electrocardiograma</td></tr>
+        <tr><td>Gasto de pauta</td><td>L14,848.35 al 24 · L15,200.90 al 25 (112.6%)</td><td>L13,500 o menos</td><td>Reserva sin asignar</td></tr>
+      </tbody>
+    </table>
+    <div class="nota"><b>Las metas por servicio son de mes completo</b> y parten del ritmo de diciembre llevado a 31 días (estimado): laboratorio L59,709, consultas L84,029, cauterización L55,038, extracción de uña L29,644, lavado de oído L25,058 y electrocardiograma L11,754. Las metas piden entre 2% y 5% sobre ese ritmo, y electrocardiograma tiene que lograrlo con 43% menos pauta. Sueroterapias a su ritmo de diciembre (L866.67 por día) cerraría en L26,867; los L35,000 son lo que se le pide a la temporada de enero, que en 2026 llevó la línea a L89,700. Estas metas se revisan cuando cierre diciembre: si el cierre real cambia el punto de partida, entra como ajuste sobre la marcha.</div>
+  </section>
+
+  <section>
+    <h2>Restricciones, datos faltantes y encargos</h2>
+    <div class="card">
+      <p><b>Congelado por regla P1:</b> nada. La Dirección confirmó el 25 de diciembre que hay insumo para todos los servicios y sueros activos.</p>
+      <p><b>Fuera del calendario por estado de catálogo:</b> Suero Multivitamínico y Suero Vitamina D (pausados), Hígado Detox (retirado, por confirmar) y Beplenovax (en observación).</p>
+      <p><b>Restricciones comprometidas:</b> el promocional mensual es el <b>chequeo de año nuevo (consulta + laboratorio)</b>, en video de City Mall. El presupuesto de pauta es de <b>L13,500</b>. Horario del <b>viernes 1 de enero de 8 AM a 6 PM</b>. No hay promociones comprometidas (Dirección, 25 de diciembre).</p>
+      <p><b>Datos faltantes de este plan:</b></p>
+      <ul>
+        <li><b>Cierre de diciembre y reporte ejecutivo de diciembre.</b> El plan usa diciembre al 24 y una proyección estimada. El cierre real entra como ajuste.</li>
+        <li><b>Vigencia de Extrafinanciamiento Ficohsa en enero.</b> No está confirmada: ninguna pieza ni el TV la mencionan hasta que la Dirección lo confirme por escrito.</li>
+        <li><b>Precio de los exámenes de laboratorio.</b> Variable según examen: las piezas del 3, 4, 6 y 20 llevan «cotiza».</li>
+        <li><b>Tasa de cierre de WhatsApp por servicio.</b> Se estima por venta sobre conversaciones, suponiendo un servicio por venta; es la que hace falta para leer lavado de oído y electrocardiograma.</li>
+        <li><b>Qué piezas de diciembre se publicaron.</b> El plan no registra si salieron los dos videos propios (cauterización del 9 y lavado de oído del 11) ni si se implementó la revisión del flujo de electrocardiograma. Sin eso no se puede leer su efecto.</li>
+        <li><b>Detalle diario de enero 2026.</b> El Sheet no trae la venta por día de enero 2026, así que no se sabe qué días de ese mes quedaron bajo el piso. Se usa su total mensual como referencia de temporada.</li>
+        <li><b>Meta anual 2027.</b> No está definida. El plan usa la meta mínima de 2026 (L416,666.67 al mes) como piso y pone la de enero sobre el ritmo de diciembre.</li>
+        <li><b>Fecha de pago de empleados públicos en enero.</b> El 20 cae miércoles: confirmar que no se mueve.</li>
+        <li><b>Quién cotiza laboratorio en el flujo nuevo</b> y en cuánto tiempo responde.</li>
+        <li><b>Servicios sin desglose propio</b> (regla P10): prueba de embarazo L250 y aplicaciones IM L80 e IV L180 siguen dentro de las piezas de consulta; la citología de base líquida L500 entra con piezas propias el 11 y el 25 y su venta hay que medirla aparte.</li>
+        <li><b>Recalibración de la línea base.</b> Pendiente desde noviembre; se hace con los reportes de septiembre, octubre y noviembre, y con diciembre cuando cierre.</li>
+      </ul>
+      <p><b>Encargos:</b></p>
+      <ul>
+        <li><b>A la community manager de City Mall:</b> el video del promocional mensual descrito en «Regla de producción», con entrega el <b>miércoles 30 de diciembre</b>.</li>
+        <li><b>A <code>cmg-meta-ads-copywriter</code>:</b> Cauterización — el video del 12 como creativo nuevo, ángulo «en una sola visita y sin cita», L200 por lesión, L4,200. Extracción de uña — ángulo «no esperes a que duela más», L500, L3,300. Lavado de oído — ángulo de objeción «qué se siente y cuánto dura», L400, L3,300. Electrocardiograma — el video del 18 como creativo, ángulo «sin agujas y el mismo día», objeción de tiempo y miedo, L500, L1,200. Sueroterapia, laboratorio y horario extendido van sin pauta.</li>
+        <li><b>A <code>ai-ad-image-prompter</code>:</b> las 23 piezas de feed que no son video, con su servicio, titular y formato. Llevan Plantilla A las del 2, 7, 14, 15, 20, 26, 28 y 29. Las del 1, 9, 25 y 30 son foto real del equipo y la del 16 foto real, no imagen generada.</li>
+        <li><b>A <code>cmg-whatsapp-cro</code>:</b> crear el flujo de <b>cotización del chequeo de año nuevo</b>, con transferencia al personal de laboratorio, y revisar el de <b>lavado de oído</b> (regla P11). En el de sueroterapia, quitar Extrafinanciamiento Ficohsa hasta que se confirme y mantener la transferencia con la Lic. María del Carmen.</li>
+        <li><b>De <code>cmg-ads-dashboard</code>:</b> consumido como insumo: Panel de Ads al 25 de diciembre y cruce de pauta contra venta al 24. Desde la aprobación, la corrida diaria es la que ajusta este plan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué revisar el mes que viene</h2>
+    <div class="card">
+      <ul>
+        <li><b>Primero, el chequeo de año nuevo.</b> Es el promocional del mes: cuánto vendieron laboratorio y consultas contra sus metas (L62,000 y L86,000) y cuántas cotizaciones de laboratorio entraron por WhatsApp desde el video de City Mall.</li>
+        <li><b>Segundo, sueroterapia sin pauta.</b> Si la temporada de enero llevó la línea hacia los L35,000 sin un lempira de pauta. Si se queda en su ritmo de diciembre, la temporada de 2026 la había hecho la pauta o el producto, no el mes.</li>
+        <li><b>Tercero, electrocardiograma y lavado de oído.</b> La venta por conversación (11.8% y 14.2% en diciembre). Si electrocardiograma no sube con el video del 18 y menos pauta, la campaña se apaga en febrero.</li>
+        <li><b>Cuarto, el gasto contra lo aprobado.</b> Si la reserva de L1,500 alcanzó para que la cuenta cerrara dentro de los L13,500.</li>
+        <li><b>Quinto, febrero.</b> En 2025 y 2026 febrero cayó 8.9% y 23.7% contra enero. El plan de febrero tiene que salir con enero al 20, y los jueves son el primer lugar donde mirar.</li>
+      </ul>
+    </div>
+  </section>
+
+  </div><!-- /mes 2027-01 -->
+  <footer>Clínica Médica General · <b>Cuidamos de tu salud</b> · City Mall Tegucigalpa</footer>
+</div>
+</body>
+</html>
